@@ -23,7 +23,7 @@ concurrency:
 jobs:
   test:
     name: test
-    runs-on: kaos-x64-16core
+    runs-on: ubuntu-latest
     env:
       PYTHONUTF8: "1"
       PYTHONIOENCODING: utf-8
