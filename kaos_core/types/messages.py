@@ -16,8 +16,8 @@ class SamplingMessage(KaosModel):
 
 
 class UserMessage(Message):
-    role: Literal["user"] = "user"
+    role: Literal["user"] = "user"  # ty: ignore[incompatible-mutable-override]
 
 
 class AssistantMessage(Message):
-    role: Literal["assistant"] = "assistant"
+    role: Literal["assistant"] = "assistant"  # ty: ignore[incompatible-mutable-override]
