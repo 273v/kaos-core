@@ -68,9 +68,10 @@ keyring = [
 # wraps a Fernet ciphertext; protects against backup / sync-leak
 # scenarios that plaintext-with-0o600 doesn't (Dropbox, Time
 # Machine, dotfile repo). cryptography 44+ ships native Argon2id;
-# no separate argon2-cffi dep needed.
+# no separate argon2-cffi dep needed. 50.0.0 is the oldest release
+# without known advisories.
 encrypted-store = [
-  "cryptography>=44",
+  "cryptography>=50.0.0",
 ]
 
 # OAuth flow runners (F2.4): PKCE+loopback (RFC 8252) for desktop
@@ -102,7 +103,7 @@ dev = [
   "pytest-benchmark>=5.1.0",
   "pytest-cov>=7.1.0",
   "ruff>=0.15.12",
-  "ty>=0.0.34,<0.1",
+  "ty>=0.0.115,<0.1",
   # Validates Draft 2020-12 JSON Schema output from ParameterSchema.
   # Optional at runtime: tests gracefully skip without it, but CI runs
   # with it installed so the strict-schema gate fires.
@@ -132,7 +133,7 @@ dev = [
   # Fernet). Likely already installed transitively; pinning
   # explicitly makes the dev requirement obvious to humans reading
   # the manifest.
-  "cryptography>=44",
+  "cryptography>=50.0.0",
   # F2.4: httpx for the OAuth flow runners' token-endpoint POST.
   "httpx>=0.28",
 ]
@@ -180,6 +181,9 @@ addopts = [
 markers = [
   "benchmark: performance-sensitive checks",
   "integration: end-to-end behavior checks",
+  "live: tests requiring live external services",
+  "network: tests requiring network access",
+  "slow: tests that take longer than normal unit checks",
   "unit: focused unit checks",
 ]
 

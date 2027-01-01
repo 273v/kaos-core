@@ -5,6 +5,20 @@ All notable changes to `kaos-core` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- `resolve_input_path` is annotated as returning `AsyncGenerator`; behavior is unchanged.
+- The dev group needs `ty>=0.0.115`, and the `live`, `network` and `slow` pytest
+  markers are registered, as pytest 9.2 requires for `-m`.
+
+### Security
+
+- Raised the `cryptography` floor of the `encrypted-store` extra from 44 to 50.0.0,
+  the oldest release without known advisories.
+- Updated the lock file (`certifi` PYSEC-2026-4320) and the pinned GitHub Actions.
+
 ## [0.1.5] - 2026-06-23
 
 ### Fixed

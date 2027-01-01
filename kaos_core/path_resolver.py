@@ -63,7 +63,7 @@ from kaos_core.exceptions import KaosCoreError
 from kaos_core.logging import get_logger
 
 if TYPE_CHECKING:
-    from collections.abc import AsyncIterator
+    from collections.abc import AsyncGenerator
 
     from kaos_core.artifacts.models import ArtifactManifest
     from kaos_core.base.context import KaosContext
@@ -173,7 +173,7 @@ async def resolve_input_path(
     context: KaosContext,
     allowed_mime_types: tuple[str, ...] | None = None,
     max_bytes: int | None = None,
-) -> AsyncIterator[ResolvedInput]:
+) -> AsyncGenerator[ResolvedInput]:
     """Resolve an agent-supplied file/path input to a real on-disk path.
 
     Resolution order (each step short-circuits on success):

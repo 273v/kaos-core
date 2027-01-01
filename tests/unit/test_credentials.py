@@ -30,8 +30,8 @@ def _windows_dacl_grants_only_current_user(path: Path) -> bool | None:
     None if pywin32 isn't installed (caller should skip the check).
     """
     try:
-        import win32api  # ty: ignore[unresolved-import]
-        import win32security  # ty: ignore[unresolved-import]
+        import win32api  # ty: ignore[import-not-found]
+        import win32security  # ty: ignore[import-not-found]
     except ImportError:
         return None
 

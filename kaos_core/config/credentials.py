@@ -66,9 +66,9 @@ def _harden_owner_only_windows(path: Path) -> None:
     Imported lazily so the module stays importable on systems without
     ``pywin32``. Raises ``ImportError`` if ``pywin32`` is missing.
     """
-    import ntsecuritycon  # ty: ignore[unresolved-import]
-    import win32api  # ty: ignore[unresolved-import]
-    import win32security  # ty: ignore[unresolved-import]
+    import ntsecuritycon  # ty: ignore[import-not-found]
+    import win32api  # ty: ignore[import-not-found]
+    import win32security  # ty: ignore[import-not-found]
 
     # ``GetUserName`` lives on ``win32api``, not ``win32security``;
     # ``LookupAccountName`` then maps the username to its SID.
