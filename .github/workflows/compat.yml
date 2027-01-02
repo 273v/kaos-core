@@ -44,7 +44,7 @@ jobs:
             os: ubuntu-latest
             display-os: linux-x64
           - python-version: "3.13"
-            os: macos-14
+            os: macos-15
             display-os: macos-arm64
           - python-version: "3.13"
             os: windows-latest
